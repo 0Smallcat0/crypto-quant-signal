@@ -104,6 +104,30 @@ carry `dc_atr_window` / `dc_atr_multiple` machine-readable.
 
 ---
 
+## Correction 2026-12-23 — the Taiwan run was void and has been repeated
+
+The run behind the 2026-07-26 addendum below used the live runtime's 40%
+drawdown pause. A backtest has no operator to lift that pause, so the account
+stood in cash from 2011-08-03 to the end. Buy-and-hold's Sharpe was also
+annualized with 365 days on trading-day data. Repeated without the pause, as new
+trials in the sibling registry (25 and 38):
+
+| | Sharpe | MDD | 100k becomes |
+|---|---:|---:|---:|
+| trial 118 config | **0.0783** | 41.89% | 106,603 |
+| buy-and-hold 0050 | 0.5877 | 55.75% | 787,034 |
+| trial 88 config (context) | 0.4413 | 30.85% | 221,751 |
+
+The verdict is the same: **it did not transfer.** The size changes. The rule
+made 6.6% in total and did not lose 34%, and the exit swap is worth **−0.36**
+Sharpe in Taiwan, not −0.73. One other market is one test: it refutes the claim
+that the effect is market-independent, and says nothing more general.
+
+The same pause also cut off registered trials in this repository. Trials 1, 23,
+26, 27, 28, 31, 34, 36, 66 and 68 end in a flat stretch of 12% to 95% of their
+days, so their numbers describe a stopped account. None of them is a candidate
+quoted in the README, and gate 3 still fails.
+
 ## Addendum 2026-07-26 — cross-market evidence against this family's key choice
 
 Recorded after the fact and appended rather than rewritten; the verdict

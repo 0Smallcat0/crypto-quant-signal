@@ -18,6 +18,10 @@ last 365 days; the 2004-11-18 data start is consumed by feature warmup).
 | Gold sleeve (trial 24) | 0.6012 | 25.01% | 2.44× |
 | GLD buy-and-hold, same window | 0.7717 | 45.56% | 6.96× |
 
+> Corrected 2026-12-23: these two Sharpe figures were annualized with 365 days
+> on trading-day data. With trading days they are 0.50 and 0.64. No
+> criterion and no verdict changes.
+
 **The rule loses to simply holding gold.** It halves the drawdown and gives
 up nearly two-thirds of the return, and its Sharpe is *lower* than
 buy-and-hold's. Read alone, this sleeve is a bad way to own gold.

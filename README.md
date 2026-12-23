@@ -60,7 +60,7 @@ Most retail "trading bot" repos backtest a strategy until the equity curve looks
 - **A real anti-overfitting validation gate**, not a single backtest. Six gates must pass before any signal is called "qualified":
   1. **Trial registry** — every backtest run is recorded; unregistered results are void by construction.
   2. **Data floor** — ≥1,000 daily observations spanning bull, bear, and recovery.
-  3. **PBO ≤ 0.05** via CSCV (S=16 blocks, 12,870 splits) — probability of backtest overfitting.
+  3. **PBO ≤ 0.05** via CSCV (S=16 blocks, 12,870 splits) — probability of backtest overfitting. It tests whether picking a winner is reliable, not whether an edge exists: a family in which every setting works equally well would also fail.
   4. **DSR ≥ 0.95** — Deflated Sharpe Ratio adjusted for the effective number of trials.
   5. **Single-use locked holdout** — the most recent ~12 months, locked at first backtest, spendable exactly once. Iterated out-of-sample is not out-of-sample.
   6. **≥3 months paper trading** with measured real costs within 1.5× the assumption.
@@ -127,7 +127,7 @@ Read-only view of the paper scoreboard: the day's command card, per-asset ladder
 
 ## Project status
 
-The Core MVP is **complete and verified** (foundation → daily strategy → backtest + validation-gate tooling → signal runtime → read-only dashboard). The research program concluded on 2026-10-16: no registered trial met the pre-registered stop condition (DSR ≥ 0.95 and candidates-PBO ≤ 0.05), so no signal is called qualified, and the single-use holdout is still sealed. Closing record: [`docs/research/CLOSING_2026-10-16.md`](docs/research/CLOSING_2026-10-16.md).
+The Core MVP is **complete and verified** (foundation → daily strategy → backtest + validation-gate tooling → signal runtime → read-only dashboard). The research program concluded on 2026-10-16: no registered trial met the pre-registered stop condition (DSR ≥ 0.95 and candidates-PBO ≤ 0.05), so no signal is called qualified, and the single-use holdout has not been spent. It is not a clean exam for the demo's SMA rule: the demo above replays that rule through 2026-06, past the lock date of 2025-07-02. Closing record: [`docs/research/CLOSING_2026-10-16.md`](docs/research/CLOSING_2026-10-16.md).
 
 **Search log, as of 2026-07-26 — 133 registered trials across eleven pre-registered families, ten of them registered negatives.** The honest summary of what that search found:
 
@@ -139,7 +139,7 @@ The Core MVP is **complete and verified** (foundation → daily strategy → bac
 | Selection itself | **Unreliable** — PBO 0.7411 across distinct architectures, worse than a coin flip |
 | Same rule, three weakly-correlated markets | **The only line that works** — and it chooses nothing; see below |
 
-The trial-118 story is the one worth reading: it passed every in-sample bar, cleared a full adversarial robustness battery, and was then run **unchanged** on Taiwan's 0050 ETF over 21 years, where it lost 34% while the index rose 687%. The single parameter that made it the best crypto candidate is worth +0.06 Sharpe in crypto and **−0.73 in Taiwan**. It was a fit, not an edge — and the repo says so in [`docs/research/GOALP_EXPERIMENT10_RESULT.md`](docs/research/GOALP_EXPERIMENT10_RESULT.md).
+The trial-118 story is the one worth reading: it passed every in-sample bar, cleared a full adversarial robustness battery, and was then run **unchanged** on Taiwan's 0050 ETF over 21 years, where it made 6.6% in total while the index rose 687% (Sharpe 0.08 against 0.59). The single parameter that made it the best crypto candidate is worth +0.06 Sharpe in crypto and **−0.36 in Taiwan**. It did not carry over to the one other market it was tried on. *Corrected on 2026-12-23:* this page used to say it lost 34% and that the parameter was worth −0.73. That run had stood in cash since 2011 behind a risk pause, and was repeated without it. Both runs are in [`docs/research/GOALP_EXPERIMENT10_RESULT.md`](docs/research/GOALP_EXPERIMENT10_RESULT.md).
 
 What survived: the same mid-channel rule — *selected in crypto, then applied unchanged elsewhere* — is positive in every market it has been run in, and those returns are close to uncorrelated with each other. Combining them at **fixed equal weights**, frozen before computing, is the only thing in this repo that improved results without selecting anything at the portfolio level:
 

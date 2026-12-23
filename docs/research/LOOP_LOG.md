@@ -496,6 +496,11 @@
 
 ## 2026-07-26 (cross-market) — trial 118 tested in Taiwan, unchanged: it did not transfer
 
+> Corrected 2026-12-23: this run was void (a drawdown pause held it in cash from
+> 2011-08-03). Repeated without the pause: Sharpe 0.0783 against 0.5877, 100k to
+> 106,603, exit swap worth −0.36. Same verdict; see the correction in
+> `GOALP_EXPERIMENT10_RESULT.md`.
+
 - Ported the Donchian+ATR strategy into `D:\TW-Stock-Trading` (376 tests
   green, existing paths untouched) under a frozen pre-registration
   allowing ONE configuration and forbidding any tuning on TW data.
